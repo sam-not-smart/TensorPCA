@@ -39,6 +39,14 @@ Supply coefficients for `i < j < k < l` in the lexicographic order returned by
 `quartetIndices(dimension)`. The output direction has unit norm and an arbitrary
 global sign. The API deliberately receives no product labels or planted target.
 
+## Run guided single-spike or multispike recovery
+
+The [sequential recovery pipeline](applications/multispike/README.md) uses guided
+Kikuchi filtering, one-particle RDM contraction, and a joint fit in the
+recovered span. Set the component count to one for a single filtering round.
+The application includes a standalone synthetic example and an EEG
+evaluation runner.
+
 ## Run the sales application
 
 For a guided, executable explanation, open the
@@ -98,14 +106,16 @@ changing the experiment protocol.
 
 ## Current scope
 
-This is a classical, distinct-index fourth-order Kikuchi implementation. It is
-not the full repeated-index bosonic Hamiltonian or a quantum circuit simulator.
-The operator grows combinatorially, so the current numerical code is intended
-for small research experiments.
+The shared core implements the fourth-order distinct-index Kikuchi operator.
+The sequential pipeline emulates guided filtering by classical
+diagonalization and uses a full symmetric bosonic basis for its smallest
+residual problems. The lift grows combinatorially, so this implementation is
+intended for small research experiments.
 
 On the synthetic sales test, level 2 recovers the planted direction more
 accurately than level 4. These results do not establish a larger-lift or quantum
 advantage, or improved recommendations on real retail data.
 
-Migration from `tensorPCA_old` and `brain-tensor-pca` is deferred. Neither older
-repository is required to run this one. No license has been selected yet.
+The core, sales application, and synthetic recovery example run from this
+checkout. Rerunning the EEG evaluation also requires the companion replication
+inputs described in the multispike README. No license has been selected yet.
